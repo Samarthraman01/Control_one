@@ -6,12 +6,12 @@ PlateInspectionNode::PlateInspectionNode()
 : Node("plate_inspection_node")
 {
   subscription_ = this->create_subscription<sensor_msgs::msg::Image>(
-    "/cam_room_fixed/color/image_raw",
+    "/test/color/image_raw",
     10,
     std::bind(&PlateInspectionNode::imageCallback, this, std::placeholders::_1)
   );
 
-  debug_pub_ = this->create_publisher<sensor_msgs::msg::Image>("/plate/debug", 10);
+  debug_pub_ = this->create_publisher<sensor_msgs::msg::Image>("/plate/debug", 10); //publisher for debug image
 
   RCLCPP_INFO(this->get_logger(), "Plate Inspection Node started");
 }
@@ -28,7 +28,8 @@ void PlateInspectionNode::imageCallback(const sensor_msgs::msg::Image::SharedPtr
   }
 
   // Stream is RGB — swap to OpenCV's native BGR order
-  cv::cvtColor(frame, frame, cv::COLOR_RGB2BGR);
+  cv::cvtColor(frame, frame, cv::COLOR_RGB2BGR); // opencv need BRG format to process
+
 
   // Step 2 — convert to HSV
   cv::Mat hsv;

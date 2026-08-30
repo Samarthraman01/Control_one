@@ -15,6 +15,9 @@ include_directories(include)
 add_executable(plate_inspection_node
   src/plate_inspection_node.cpp
 )
+add_executable(image_publisher_node
+  src/image_publisher_node.cpp
+)
 
 # Link all dependencies to our executable
 ament_target_dependencies(plate_inspection_node
@@ -24,8 +27,19 @@ ament_target_dependencies(plate_inspection_node
   OpenCV
 )
 
+ament_target_dependencies(image_publisher_node
+  rclcpp
+  sensor_msgs
+  cv_bridge
+  OpenCV
+)
+
 # Install the executable so ROS 2 can find it
 install(TARGETS plate_inspection_node
+  DESTINATION lib/${PROJECT_NAME}
+)
+
+install(TARGETS image_publisher_node
   DESTINATION lib/${PROJECT_NAME}
 )
 
