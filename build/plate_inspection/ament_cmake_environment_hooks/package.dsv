@@ -1,0 +1,4 @@
+source;share/plate_inspection/local_setup.bash
+source;share/plate_inspection/local_setup.dsv
+source;share/plate_inspection/local_setup.sh
+source;share/plate_inspection/local_setup.zsh

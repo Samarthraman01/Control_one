@@ -1,0 +1,53 @@
+[0.010s] Invoking command in '/home/samarthws/Contro_one/build/plate_inspection': CMAKE_PREFIX_PATH=/home/samarthws/ros2_ws/install/yolo_common:/home/samarthws/ros2_ws/install/shs_worldmodel:/home/samarthws/ros2_ws/install/vision_msgs_rviz_plugins:/home/samarthws/ros2_ws/install/ros2_data_interfaces:/home/samarthws/ros2_ws/install/vision_msgs:/home/samarthws/ros2_ws/install/shs_custom_msgs:/home/samarthws/ros2_ws/install/yolo_seg:/home/samarthws/ros2_ws/install/yolo_human_pose:/home/samarthws/ros2_ws/install/vision_msgs_test:/home/samarthws/ros2_ws/install/qos_republisher:/home/samarthws/install/mapping_setup:/home/samarthws/install/rtabmap_python:/home/samarthws/install/rtab_launch:/home/samarthws/install/ros_tcp_endpoint:/opt/ros/humble:/home/samarthws/ros2_ws/install/tf_static_relay:/home/samarthws/ros2_ws/install/ros_tcp_endpoint:/home/samarthws/ros2_ws/install/pointcloud_from_rgbd:/home/samarthws/ros2_ws/install/nav_stack:/home/samarthws/ros2_ws/install/human_detector_cpp:/home/samarthws/ros2_ws/install/dual_rgbd_pointcloud:/home/samarthws/ros2_ws/install/custom_msg:/home/samarthws/ros2_ws/install/cloud_ground_removal:/home/samarthws/ros2_ws/install/cath_lab_msgs:/home/samarthws/install/rtabmap_launch:/home/samarthws/install/rtabmap_examples:/home/samarthws/install/rtabmap_demos:/home/samarthws/install/rtabmap_viz:/home/samarthws/install/rtabmap_slam:/home/samarthws/install/rtabmap_odom:/home/samarthws/install/rtabmap_util:/home/samarthws/install/rtabmap_sync:/home/samarthws/install/rtabmap_rviz_plugins:/home/samarthws/install/rtabmap_conversions:/home/samarthws/install/rtabmap_msgs:/home/samarthws/install/rtabmap:/home/samarthws/install/pointcloud_from_rgbd:/home/samarthws/install/human_detector_cpp:/home/samarthws/install/camera_point_cloud /usr/bin/cmake /home/samarthws/Contro_one/src/plate_inspection -DCMAKE_INSTALL_PREFIX=/home/samarthws/Contro_one/install/plate_inspection
+[0.233s] -- The C compiler identification is GNU 11.4.0
+[0.979s] -- The CXX compiler identification is GNU 11.4.0
+[1.650s] -- Detecting C compiler ABI info
+[1.802s] -- Detecting C compiler ABI info - done
+[1.806s] -- Check for working C compiler: /usr/bin/cc - skipped
+[1.807s] -- Detecting C compile features
+[1.808s] -- Detecting C compile features - done
+[1.811s] -- Detecting CXX compiler ABI info
+[1.966s] -- Detecting CXX compiler ABI info - done
+[1.970s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[1.970s] -- Detecting CXX compile features
+[1.970s] -- Detecting CXX compile features - done
+[1.987s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[2.233s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[2.331s] -- Found rclcpp: 16.0.19 (/opt/ros/humble/share/rclcpp/cmake)
+[2.568s] -- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[2.576s] -- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[2.587s] -- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[2.607s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[2.630s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[2.683s] -- Found rmw_implementation_cmake: 6.1.3 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[2.689s] -- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[5.018s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[7.284s] -- Found FastRTPS: /opt/ros/humble/include  
+[11.589s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[11.601s] -- Looking for pthread.h
+[11.994s] -- Looking for pthread.h - found
+[11.994s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[12.148s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[12.149s] -- Found Threads: TRUE  
+[12.217s] -- Found sensor_msgs: 4.9.2 (/opt/ros/humble/share/sensor_msgs/cmake)
+[12.252s] -- Found cv_bridge: 3.2.1 (/opt/ros/humble/share/cv_bridge/cmake)
+[14.755s] [31mCMake Error at CMakeLists.txt:13 (find_package):
+[14.755s]   By not providing "Findopencv2.cmake" in CMAKE_MODULE_PATH this project has
+[14.755s]   asked CMake to find a package configuration file provided by "opencv2", but
+[14.755s]   CMake did not find one.
+[14.755s] 
+[14.755s]   Could not find a package configuration file provided by "opencv2" with any
+[14.755s]   of the following names:
+[14.755s] 
+[14.755s]     opencv2Config.cmake
+[14.755s]     opencv2-config.cmake
+[14.755s] 
+[14.755s]   Add the installation prefix of "opencv2" to CMAKE_PREFIX_PATH or set
+[14.755s]   "opencv2_DIR" to a directory containing one of the above files.  If
+[14.755s]   "opencv2" provides a separate development package or SDK, be sure it has
+[14.755s]   been installed.
+[14.755s] 
+[14.755s] [0m
+[14.755s] -- Configuring incomplete, errors occurred!
+[14.755s] See also "/home/samarthws/Contro_one/build/plate_inspection/CMakeFiles/CMakeOutput.log".
+[14.762s] Invoked command in '/home/samarthws/Contro_one/build/plate_inspection' returned '1': CMAKE_PREFIX_PATH=/home/samarthws/ros2_ws/install/yolo_common:/home/samarthws/ros2_ws/install/shs_worldmodel:/home/samarthws/ros2_ws/install/vision_msgs_rviz_plugins:/home/samarthws/ros2_ws/install/ros2_data_interfaces:/home/samarthws/ros2_ws/install/vision_msgs:/home/samarthws/ros2_ws/install/shs_custom_msgs:/home/samarthws/ros2_ws/install/yolo_seg:/home/samarthws/ros2_ws/install/yolo_human_pose:/home/samarthws/ros2_ws/install/vision_msgs_test:/home/samarthws/ros2_ws/install/qos_republisher:/home/samarthws/install/mapping_setup:/home/samarthws/install/rtabmap_python:/home/samarthws/install/rtab_launch:/home/samarthws/install/ros_tcp_endpoint:/opt/ros/humble:/home/samarthws/ros2_ws/install/tf_static_relay:/home/samarthws/ros2_ws/install/ros_tcp_endpoint:/home/samarthws/ros2_ws/install/pointcloud_from_rgbd:/home/samarthws/ros2_ws/install/nav_stack:/home/samarthws/ros2_ws/install/human_detector_cpp:/home/samarthws/ros2_ws/install/dual_rgbd_pointcloud:/home/samarthws/ros2_ws/install/custom_msg:/home/samarthws/ros2_ws/install/cloud_ground_removal:/home/samarthws/ros2_ws/install/cath_lab_msgs:/home/samarthws/install/rtabmap_launch:/home/samarthws/install/rtabmap_examples:/home/samarthws/install/rtabmap_demos:/home/samarthws/install/rtabmap_viz:/home/samarthws/install/rtabmap_slam:/home/samarthws/install/rtabmap_odom:/home/samarthws/install/rtabmap_util:/home/samarthws/install/rtabmap_sync:/home/samarthws/install/rtabmap_rviz_plugins:/home/samarthws/install/rtabmap_conversions:/home/samarthws/install/rtabmap_msgs:/home/samarthws/install/rtabmap:/home/samarthws/install/pointcloud_from_rgbd:/home/samarthws/install/human_detector_cpp:/home/samarthws/install/camera_point_cloud /usr/bin/cmake /home/samarthws/Contro_one/src/plate_inspection -DCMAKE_INSTALL_PREFIX=/home/samarthws/Contro_one/install/plate_inspection

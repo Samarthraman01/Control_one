@@ -1,0 +1,9 @@
+[35m[1mConsolidate compiler generated dependencies of target plate_inspection_node[0m
+[ 50%] [32mBuilding CXX object CMakeFiles/plate_inspection_node.dir/src/plate_inspection_node.cpp.o[0m
+[01m[K/home/samarthws/Contro_one/src/plate_inspection/src/plate_inspection_node.cpp:[m[K In member function ‘[01m[Kvoid PlateInspectionNode::imageCallback(sensor_msgs::msg::Image_<std::allocator<void> >::SharedPtr)[m[K’:
+[01m[K/home/samarthws/Contro_one/src/plate_inspection/src/plate_inspection_node.cpp:50:42:[m[K [01;31m[Kerror: [m[K‘[01m[Klargest[m[K’ was not declared in this scope
+   50 |     double plate_area = cv::contourArea(*[01;31m[Klargest[m[K);
+      |                                          [01;31m[K^~~~~~~[m[K
+gmake[2]: *** [CMakeFiles/plate_inspection_node.dir/build.make:76: CMakeFiles/plate_inspection_node.dir/src/plate_inspection_node.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:137: CMakeFiles/plate_inspection_node.dir/all] Error 2
+gmake: *** [Makefile:146: all] Error 2

@@ -1,0 +1,19 @@
+[35m[1mConsolidate compiler generated dependencies of target plate_inspection_node[0m
+[100%] Built target plate_inspection_node
+-- Install configuration: ""
+-- Up-to-date: /home/samarthws/Contro_one/install/plate_inspection/lib/plate_inspection/plate_inspection_node
+-- Up-to-date: /home/samarthws/Contro_one/install/plate_inspection/share/ament_index/resource_index/package_run_dependencies/plate_inspection
+-- Up-to-date: /home/samarthws/Contro_one/install/plate_inspection/share/ament_index/resource_index/parent_prefix_path/plate_inspection
+-- Up-to-date: /home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/environment/ament_prefix_path.sh
+-- Up-to-date: /home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/environment/path.sh
+-- Up-to-date: /home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/environment/path.dsv
+-- Up-to-date: /home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/local_setup.bash
+-- Up-to-date: /home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/local_setup.sh
+-- Up-to-date: /home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/local_setup.zsh
+-- Up-to-date: /home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/local_setup.dsv
+-- Installing: /home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/package.dsv
+-- Up-to-date: /home/samarthws/Contro_one/install/plate_inspection/share/ament_index/resource_index/packages/plate_inspection
+-- Up-to-date: /home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/cmake/plate_inspectionConfig.cmake
+-- Up-to-date: /home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/cmake/plate_inspectionConfig-version.cmake
+-- Up-to-date: /home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/package.xml

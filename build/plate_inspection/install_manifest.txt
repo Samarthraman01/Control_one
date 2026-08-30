@@ -1,0 +1,16 @@
+/home/samarthws/Contro_one/install/plate_inspection/lib/plate_inspection/plate_inspection_node
+/home/samarthws/Contro_one/install/plate_inspection/share/ament_index/resource_index/package_run_dependencies/plate_inspection
+/home/samarthws/Contro_one/install/plate_inspection/share/ament_index/resource_index/parent_prefix_path/plate_inspection
+/home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/environment/ament_prefix_path.sh
+/home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/environment/ament_prefix_path.dsv
+/home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/environment/path.sh
+/home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/environment/path.dsv
+/home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/local_setup.bash
+/home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/local_setup.sh
+/home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/local_setup.zsh
+/home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/local_setup.dsv
+/home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/package.dsv
+/home/samarthws/Contro_one/install/plate_inspection/share/ament_index/resource_index/packages/plate_inspection
+/home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/cmake/plate_inspectionConfig.cmake
+/home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/cmake/plate_inspectionConfig-version.cmake
+/home/samarthws/Contro_one/install/plate_inspection/share/plate_inspection/package.xml
