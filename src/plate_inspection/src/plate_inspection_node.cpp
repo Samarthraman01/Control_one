@@ -11,11 +11,11 @@ PlateInspectionNode::PlateInspectionNode()
     std::bind(&PlateInspectionNode::imageCallback, this, std::placeholders::_1)
   );
 
-  debug_pub_ = this->create_publisher<sensor_msgs::msg::Image>("/plate/debug", 10); //publisher for debug image
+  debug_pub_ = this->create_publisher<sensor_msgs::msg::Image>("/plate/debug", 10);
 
   RCLCPP_INFO(this->get_logger(), "Plate Inspection Node started");
 }
-//------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 void PlateInspectionNode::imageCallback(const sensor_msgs::msg::Image::SharedPtr msg)
 {
   // Step 1 — convert ROS image to OpenCV Mat
@@ -26,70 +26,135 @@ void PlateInspectionNode::imageCallback(const sensor_msgs::msg::Image::SharedPtr
     RCLCPP_ERROR(this->get_logger(), "cv_bridge error: %s", e.what());
     return;
   }
+  cv::cvtColor(frame, frame, cv::COLOR_RGB2BGR);
 
-  // Stream is RGB — swap to OpenCV's native BGR order
-  cv::cvtColor(frame, frame, cv::COLOR_RGB2BGR); // opencv need BRG format to process
+  // Step 2 — convert to grayscale
+  cv::Mat gray;
+  cv::cvtColor(frame, gray, cv::COLOR_BGR2GRAY);
 
+  // Step 3 — CLAHE to normalize contrast
+  // clipLimit=2.0 — how much contrast amplification is allowed
+  // tileGridSize=8x8 — image divided into 8x8 tiles, each equalized independently
+  cv::Ptr<cv::CLAHE> clahe = cv::createCLAHE(2.0, cv::Size(8, 8));
+  cv::Mat clahe_gray;
+  clahe->apply(gray, clahe_gray);
 
-  // Step 2 — convert to HSV
-  cv::Mat hsv;
-  cv::cvtColor(frame, hsv, cv::COLOR_BGR2HSV);
+  // Step 4 — Gaussian blur to smooth noise after CLAHE
+  cv::Mat blurred;
+  cv::GaussianBlur(clahe_gray, blurred, cv::Size(5, 5), 1);
 
-  // Step 3 — mask for dark region (low V = dark tray)
-  // H: 0-180, S: 0-255, V: 0-255
-  cv::Mat dark_mask;
-  cv::inRange(hsv, 
-    cv::Scalar(0, 0, 0),      // lower bound — any hue, any sat, very dark
-    cv::Scalar(180, 255, 80), // upper bound — any hue, any sat, V < 80
-    dark_mask);
+  // Step 5 — Adaptive threshold
+  // Instead of fixed value (80), computes threshold per local region
+  // blockSize=11 — size of local region
+  // C=2 — subtract this from local mean to get threshold
+  cv::Mat binary;
+  cv::adaptiveThreshold(
+    blurred,
+    binary,
+    255,
+    cv::ADAPTIVE_THRESH_GAUSSIAN_C,
+    cv::THRESH_BINARY,
+    11,   // blockSize — must be odd
+    2     // C
+  );
 
-  // Step 4 — clean up mask with morphological operations
-  cv::Mat kernel = cv::getStructuringElement(cv::MORPH_RECT, cv::Size(5, 5));
-  cv::morphologyEx(dark_mask, dark_mask, cv::MORPH_CLOSE, kernel);
-  cv::morphologyEx(dark_mask, dark_mask, cv::MORPH_OPEN, kernel);
+  // Step 6 — estimate hole size from image
+  // Holes are dark blobs — use SimpleBlobDetector to find them
+  cv::SimpleBlobDetector::Params blob_params;
+  blob_params.filterByColor = true;
+  blob_params.blobColor = 0;          // dark blobs
+  blob_params.filterByArea = true;
+  blob_params.minArea = 50;           // ignore tiny noise
+  blob_params.maxArea = 50000;        // ignore huge regions
+  blob_params.filterByCircularity = true;
+  blob_params.minCircularity = 0.7;   // holes are roughly circular
+  blob_params.filterByConvexity = true;
+  blob_params.minConvexity = 0.8;
 
-  // Step 5 — find contours on the mask
-  std::vector<std::vector<cv::Point>> contours;
-  cv::findContours(dark_mask, contours, cv::RETR_EXTERNAL, cv::CHAIN_APPROX_SIMPLE);
+  auto detector = cv::SimpleBlobDetector::create(blob_params);
+  std::vector<cv::KeyPoint> keypoints;
+  detector->detect(gray, keypoints);  // detect on original gray
 
-  if (contours.empty()) {
-    RCLCPP_WARN(this->get_logger(), "No plate found");
-    // Publish mask overlay so we can see why nothing matched
-    cv::Mat mask_bgr;
-    cv::cvtColor(dark_mask, mask_bgr, cv::COLOR_GRAY2BGR);
-    cv::Mat overlay;
-    cv::addWeighted(frame, 0.7, mask_bgr, 0.3, 0.0, overlay);
-    auto debug_msg = cv_bridge::CvImage(msg->header, "bgr8", overlay).toImageMsg();
-    debug_pub_->publish(*debug_msg);
-    return;
+  // Estimate radius from detected blobs
+  int min_radius = 5;
+  int max_radius = 50;
+
+  if (!keypoints.empty()) {
+    // Compute median blob size
+    std::vector<float> sizes;
+    for (const auto& kp : keypoints) sizes.push_back(kp.size);
+    std::sort(sizes.begin(), sizes.end());
+    float median_size = sizes[sizes.size() / 2];
+    float estimated_radius = median_size / 2.0f;
+
+    // Set range around estimated radius
+    min_radius = std::max(5, (int)(estimated_radius * 0.6f));
+    max_radius = (int)(estimated_radius * 1.4f);
+
+    RCLCPP_INFO(this->get_logger(),
+      "Estimated hole radius: %.1f px — range [%d, %d]",
+      estimated_radius, min_radius, max_radius);
   }
 
-  // Step 6 — pick largest contour (the tray)
-  auto largest = std::max_element(contours.begin(), contours.end(),
-    [](const std::vector<cv::Point>& a, const std::vector<cv::Point>& b) {
-      return cv::contourArea(a) < cv::contourArea(b);
-    });
+  // Step 7 — multi-scale Hough
+  // Run at 3 scales around estimated radius range
+  std::vector<cv::Vec3f> all_circles;
 
-  // Step 7 — get bounding box and area
-  cv::Rect plate_rect = cv::boundingRect(*largest);
-  double plate_area = cv::contourArea(*largest);
+  for (float scale : {0.8f, 1.0f, 1.2f}) {
+    int r_min = (int)(min_radius * scale);
+    int r_max = (int)(max_radius * scale);
+    if (r_min < 1) r_min = 1;
 
-  RCLCPP_INFO(this->get_logger(), 
-    "Plate detected — x:%d y:%d w:%d h:%d area:%.0f px",
-    plate_rect.x, plate_rect.y, 
-    plate_rect.width, plate_rect.height,
-    plate_area);
+    std::vector<cv::Vec3f> circles;
+    cv::HoughCircles(
+      blurred,
+      circles,
+      cv::HOUGH_GRADIENT,
+      1,                        // dp
+      min_radius * 1.5,         // minDist — based on estimated size
+      80,                       // param1
+      20,                       // param2
+      r_min,
+      r_max
+    );
 
-  // Step 8 — annotate frame: mask tint, detected contour, bounding box
-  cv::Mat mask_bgr;
-  cv::cvtColor(dark_mask, mask_bgr, cv::COLOR_GRAY2BGR);
-  cv::addWeighted(frame, 0.7, mask_bgr, 0.3, 0.0, frame);
-  cv::drawContours(frame,
-    std::vector<std::vector<cv::Point>>{*largest}, -1,
-    cv::Scalar(0, 0, 255), 2);
-  cv::rectangle(frame, plate_rect, cv::Scalar(0, 255, 0), 2);
+    for (const auto& c : circles) all_circles.push_back(c);
+  }
 
-  // Step 9 — publish debug image
+  // Step 8 — Non-Maximum Suppression
+  // Remove duplicate circles that overlap the same hole
+  std::vector<cv::Vec3f> final_circles;
+  std::vector<bool> suppressed(all_circles.size(), false);
+
+  for (size_t i = 0; i < all_circles.size(); i++) {
+    if (suppressed[i]) continue;
+    final_circles.push_back(all_circles[i]);
+
+    for (size_t j = i + 1; j < all_circles.size(); j++) {
+      float dx = all_circles[i][0] - all_circles[j][0];
+      float dy = all_circles[i][1] - all_circles[j][1];
+      float dist = std::sqrt(dx*dx + dy*dy);
+
+      // If centers are close — same hole, suppress the weaker one
+      if (dist < all_circles[i][2] * 0.8f) {
+        suppressed[j] = true;
+      }
+    }
+  }
+
+  RCLCPP_INFO(this->get_logger(),
+    "Holes detected: %zu (from %zu raw detections)",
+    final_circles.size(), all_circles.size());
+
+  // Step 9 — draw results
+  for (const auto& circle : final_circles) {
+    cv::Point center(cvRound(circle[0]), cvRound(circle[1]));
+    int radius = cvRound(circle[2]);
+    cv::circle(frame, center, radius, cv::Scalar(0, 255, 0), 2);
+    cv::circle(frame, center, 3, cv::Scalar(0, 0, 255), -1);
+  }
+
+  // Step 10 — publish debug image
   auto debug_msg = cv_bridge::CvImage(msg->header, "bgr8", frame).toImageMsg();
   debug_pub_->publish(*debug_msg);
 }
