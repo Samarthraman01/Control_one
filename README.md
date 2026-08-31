@@ -139,7 +139,11 @@ Reads a JPEG or PNG image from disk and publishes it repeatedly at 10 Hz to the 
 
 Tested on a 300×300 perforated metal plate image. The pipeline correctly detects all visible holes with accurate centers and radii, across the full image including edges.
 
-![Detected holes](docs/result.png)
+### Before — raw input image
+![Raw plate](docs/test_plate.jpg)
+
+### After — all holes detected
+![Detected holes](docs/detected_holes.png)
 
 ---
 
